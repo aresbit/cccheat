@@ -3,108 +3,133 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Claude Code 速查表（中文）</title>
+  <title>Claude Code 速查表（中文版）</title>
   <style>
     :root {
-      --bg: #0b1020;
-      --panel: #121a30;
-      --panel-2: #1a2646;
-      --text: #e9eefc;
-      --muted: #9fb0d8;
-      --accent: #7cc4ff;
-      --line: #2c3d6b;
-      --ok: #68e0a1;
+      --bg: #f5f5f7;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --line: #e5e5ea;
+      --blue: #0071e3;
+      --blue-soft: #eaf3ff;
+      --green: #34c759;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+      background: linear-gradient(180deg, #fbfbfd 0%, #f2f2f7 100%);
       color: var(--text);
-      background: radial-gradient(circle at 20% 0%, #15254b, #0b1020 40%);
-      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
     }
     .wrap {
-      max-width: 1200px;
-      margin: 32px auto 60px;
-      padding: 0 16px;
+      max-width: 1280px;
+      margin: 28px auto 60px;
+      padding: 0 18px;
     }
     .hero {
-      background: linear-gradient(135deg, rgba(124,196,255,.16), rgba(104,224,161,.08));
+      background: var(--card);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 40px rgba(0,0,0,.28);
+      padding: 24px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.06);
+      margin-bottom: 14px;
     }
-    h1 { margin: 0 0 8px; font-size: 30px; }
-    .sub { color: var(--muted); margin: 0; line-height: 1.6; }
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .note {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
     .toolbar {
-      position: static;
-      margin: 16px 0;
-      background: rgba(11,16,32,.78);
-      backdrop-filter: blur(8px);
+      background: var(--card);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 12px;
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 20px rgba(0,0,0,.04);
+      margin-bottom: 14px;
     }
     input, select {
       border: 1px solid var(--line);
-      background: var(--panel);
+      background: #fff;
       color: var(--text);
       border-radius: 10px;
-      padding: 10px 12px;
       font-size: 14px;
+      padding: 10px 12px;
     }
-    input { flex: 1; min-width: 220px; }
-    .badge { color: var(--ok); font-size: 13px; }
+    input { flex: 1; min-width: 240px; }
+    .count {
+      color: #188038;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 10px;
+      background: #eefaf1;
+      border-radius: 999px;
+      border: 1px solid #d8f2df;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: auto;
+      box-shadow: 0 8px 28px rgba(0,0,0,.05);
+    }
     table {
       width: 100%;
+      min-width: 980px;
       border-collapse: collapse;
-      overflow: hidden;
-      border-radius: 14px;
-      background: rgba(18,26,48,.88);
-      border: 1px solid var(--line);
     }
     thead th {
       text-align: left;
-      font-weight: 700;
-      font-size: 14px;
-      background: #132247;
-      color: #cfe4ff;
-      padding: 13px 12px;
+      font-size: 13px;
+      letter-spacing: .02em;
+      color: #3a3a3c;
+      background: #fafafc;
       border-bottom: 1px solid var(--line);
-      position: static;
+      padding: 12px 12px;
+      font-weight: 650;
     }
     td {
+      border-bottom: 1px solid #f0f0f4;
       padding: 11px 12px;
-      border-bottom: 1px solid rgba(44,61,107,.55);
       vertical-align: top;
       font-size: 14px;
       line-height: 1.55;
     }
-    tr:hover td { background: rgba(124,196,255,.08); }
-    code {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      padding: 2px 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: #d8ecff;
-      white-space: nowrap;
-    }
+    tr:hover td { background: #fcfcff; }
+
     .cat {
-      color: #9ed0ff;
+      color: #515154;
       font-weight: 600;
       white-space: nowrap;
     }
-    .foot {
-      color: var(--muted);
-      margin-top: 14px;
-      font-size: 13px;
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--blue-soft);
+      color: #003b7a;
+      border: 1px solid #d6e9ff;
+      border-radius: 7px;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+    .eq {
+      color: #3a3a3c;
+    }
+    .eq code { background: #f5f5f7; border-color: #e5e5ea; color: #49494d; }
+
+    @media (max-width: 860px) {
+      h1 { font-size: 28px; }
     }
   </style>
 </head>
@@ -112,154 +137,272 @@
   <div class="wrap">
     <section class="hero">
       <h1>Claude Code 速查表（中文版）</h1>
+      <div class="note">已按 cc.storyfox.cz 关键条目重排，并补全 Slash Commands 与 CLI Flags 的对应关系（如 <code>/chrome</code> ↔ <code>--chrome</code>）。</div>
     </section>
 
     <div class="toolbar">
-      <input id="search" placeholder="搜索命令、快捷键、描述（例如 /model、worktree、⌘C）" />
-      <select id="catFilter">
-        <option value="">全部分类</option>
-      </select>
-      <span class="badge" id="count"></span>
+      <input id="search" placeholder="搜索命令、按键、说明、对应项（例如 /chrome、--chrome、worktree）" />
+      <select id="catFilter"><option value="">全部分类</option></select>
+      <span class="count" id="count"></span>
     </div>
 
-    <table id="cheatTable">
-      <thead>
-        <tr>
-          <th style="width:150px">分类</th>
-          <th style="width:230px">命令 / 按键</th>
-          <th>中文说明</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td class="cat">通用控制</td><td><code>⌘C</code></td><td>取消当前输入或停止生成。</td></tr>
-        <tr><td class="cat">通用控制</td><td><code>⌘D</code></td><td>退出当前会话。</td></tr>
-        <tr><td class="cat">通用控制</td><td><code>⌘L</code></td><td>清空终端屏幕。</td></tr>
-        <tr><td class="cat">通用控制</td><td><code>⌘O</code></td><td>切换详细输出（verbose）。</td></tr>
-        <tr><td class="cat">通用控制</td><td><code>⌘R</code></td><td>反向搜索历史记录。</td></tr>
-        <tr><td class="cat">通用控制</td><td><code>⌘G</code></td><td>在编辑器中打开当前提示词。</td></tr>
-        <tr><td class="cat">通用控制</td><td><code>⌘B</code></td><td>将当前任务转入后台运行。</td></tr>
-        <tr><td class="cat">通用控制</td><td><code>⌘T</code></td><td>显示/隐藏任务列表。</td></tr>
-        <tr><td class="cat">通用控制</td><td><code>Esc Esc</code></td><td>回退或撤销上一步。</td></tr>
-
-        <tr><td class="cat">模式切换</td><td><code>⇧Tab</code></td><td>循环切换权限模式（普通/自动/计划）。</td></tr>
-        <tr><td class="cat">模式切换</td><td><code>⌥P</code></td><td>切换模型。</td></tr>
-        <tr><td class="cat">模式切换</td><td><code>⌥T</code></td><td>开关思考（thinking）显示。</td></tr>
-
-        <tr><td class="cat">输入与前缀</td><td><code>\Enter</code></td><td>快速换行。</td></tr>
-        <tr><td class="cat">输入与前缀</td><td><code>⌘J</code></td><td>控制序列换行。</td></tr>
-        <tr><td class="cat">输入与前缀</td><td><code>/</code></td><td>Slash 命令前缀。</td></tr>
-        <tr><td class="cat">输入与前缀</td><td><code>!</code></td><td>直接执行 bash 命令。</td></tr>
-        <tr><td class="cat">输入与前缀</td><td><code>@</code></td><td>文件引用与自动补全。</td></tr>
-
-        <tr><td class="cat">会话管理</td><td><code>/clear</code></td><td>清空当前对话上下文。</td></tr>
-        <tr><td class="cat">会话管理</td><td><code>/compact [focus]</code></td><td>压缩上下文，可指定关注主题。</td></tr>
-        <tr><td class="cat">会话管理</td><td><code>/resume</code></td><td>恢复或切换已有会话。</td></tr>
-        <tr><td class="cat">会话管理</td><td><code>/rename [name]</code></td><td>重命名当前会话。</td></tr>
-        <tr><td class="cat">会话管理</td><td><code>/branch [name]</code></td><td>从当前对话分支（<code>/fork</code> 同义）。</td></tr>
-        <tr><td class="cat">会话管理</td><td><code>/cost</code></td><td>查看 token 使用统计。</td></tr>
-        <tr><td class="cat">会话管理</td><td><code>/context</code></td><td>可视化当前上下文占用。</td></tr>
-        <tr><td class="cat">会话管理</td><td><code>/diff</code></td><td>交互式 diff 视图。</td></tr>
-        <tr><td class="cat">会话管理</td><td><code>/copy</code></td><td>复制上一条回复。</td></tr>
-        <tr><td class="cat">会话管理</td><td><code>/export</code></td><td>导出会话记录。</td></tr>
-
-        <tr><td class="cat">配置命令</td><td><code>/config</code></td><td>打开设置页。</td></tr>
-        <tr><td class="cat">配置命令</td><td><code>/model [model]</code></td><td>切换模型与推理档位。</td></tr>
-        <tr><td class="cat">配置命令</td><td><code>/fast [on|off]</code></td><td>切换快速模式。</td></tr>
-        <tr><td class="cat">配置命令</td><td><code>/vim</code></td><td>切换 Vim 键位模式。</td></tr>
-        <tr><td class="cat">配置命令</td><td><code>/theme</code></td><td>更改主题配色。</td></tr>
-        <tr><td class="cat">配置命令</td><td><code>/permissions</code></td><td>查看/修改权限模式。</td></tr>
-        <tr><td class="cat">配置命令</td><td><code>/effort [low|med|high]</code></td><td>设置思考强度级别。</td></tr>
-
-        <tr><td class="cat">工具命令</td><td><code>/init</code></td><td>创建项目 CLAUDE.md。</td></tr>
-        <tr><td class="cat">工具命令</td><td><code>/memory</code></td><td>编辑 CLAUDE.md 记忆文件。</td></tr>
-        <tr><td class="cat">工具命令</td><td><code>/mcp</code></td><td>管理 MCP 服务（交互式）。</td></tr>
-        <tr><td class="cat">工具命令</td><td><code>/hooks</code></td><td>管理 hooks。</td></tr>
-        <tr><td class="cat">工具命令</td><td><code>/skills</code></td><td>列出可用技能。</td></tr>
-        <tr><td class="cat">工具命令</td><td><code>/agents</code></td><td>管理 agents。</td></tr>
-        <tr><td class="cat">工具命令</td><td><code>/chrome</code></td><td>启用 Chrome 集成。</td></tr>
-
-        <tr><td class="cat">CLI 常用</td><td><code>claude</code></td><td>交互式启动。</td></tr>
-        <tr><td class="cat">CLI 常用</td><td><code>claude "q"</code></td><td>携带提示词启动。</td></tr>
-        <tr><td class="cat">CLI 常用</td><td><code>claude -p "q"</code></td><td>无交互（headless）运行。</td></tr>
-        <tr><td class="cat">CLI 常用</td><td><code>claude -c</code></td><td>继续最近会话。</td></tr>
-        <tr><td class="cat">CLI 常用</td><td><code>claude -r "name"</code></td><td>按名称恢复会话。</td></tr>
-        <tr><td class="cat">CLI 常用</td><td><code>claude update</code></td><td>更新 CLI。</td></tr>
-
-        <tr><td class="cat">关键参数</td><td><code>--model</code></td><td>指定模型。</td></tr>
-        <tr><td class="cat">关键参数</td><td><code>-w / --worktree</code></td><td>启用 Git worktree 隔离开发。</td></tr>
-        <tr><td class="cat">关键参数</td><td><code>--agent</code></td><td>指定 agent 类型。</td></tr>
-        <tr><td class="cat">关键参数</td><td><code>--allowedTools</code></td><td>预授权工具，减少提示确认。</td></tr>
-        <tr><td class="cat">关键参数</td><td><code>--output-format json</code></td><td>结构化输出结果。</td></tr>
-        <tr><td class="cat">关键参数</td><td><code>--max-turns</code></td><td>限制 agent 回合数。</td></tr>
-        <tr><td class="cat">关键参数</td><td><code>--max-budget-usd</code></td><td>设置成本上限。</td></tr>
-        <tr><td class="cat">关键参数</td><td><code>--remote</code></td><td>连接 claude.ai 远端会话。</td></tr>
-
-        <tr><td class="cat">环境变量</td><td><code>ANTHROPIC_API_KEY</code></td><td>API 鉴权密钥。</td></tr>
-        <tr><td class="cat">环境变量</td><td><code>ANTHROPIC_MODEL</code></td><td>默认模型。</td></tr>
-        <tr><td class="cat">环境变量</td><td><code>CLAUDE_CODE_EFFORT_LEVEL</code></td><td>默认推理级别 low/med/high。</td></tr>
-        <tr><td class="cat">环境变量</td><td><code>MAX_THINKING_TOKENS</code></td><td>最大 thinking token，0 为关闭。</td></tr>
-
-        <tr><td class="cat">配置文件</td><td><code>~/.claude/settings.json</code></td><td>用户级设置。</td></tr>
-        <tr><td class="cat">配置文件</td><td><code>.claude/settings.json</code></td><td>项目共享设置。</td></tr>
-        <tr><td class="cat">配置文件</td><td><code>.claude/settings.local.json</code></td><td>本地私有设置（不共享）。</td></tr>
-        <tr><td class="cat">配置文件</td><td><code>.mcp.json</code></td><td>项目 MCP 服务器配置。</td></tr>
-
-        <tr><td class="cat">MCP / 服务器</td><td><code>claude mcp list</code></td><td>列出所有 MCP 服务器。</td></tr>
-        <tr><td class="cat">MCP / 服务器</td><td><code>claude mcp serve</code></td><td>将 Claude Code 作为 MCP Server 提供。</td></tr>
-        <tr><td class="cat">MCP / 服务器</td><td><code>--transport stdio</code></td><td>本地进程通信。</td></tr>
-        <tr><td class="cat">MCP / 服务器</td><td><code>--transport sse</code></td><td>远程 SSE 通信。</td></tr>
-
-        <tr><td class="cat">计划与循环</td><td><code>/plan [desc]</code></td><td>计划模式（可自动启动）。</td></tr>
-        <tr><td class="cat">计划与循环</td><td><code>/loop [interval]</code></td><td>定时循环任务（如每 5 分钟）。</td></tr>
-        <tr><td class="cat">计划与循环</td><td><code>--permission-mode plan</code></td><td>启动即进入 plan 模式。</td></tr>
-
-        <tr><td class="cat">Agent 能力</td><td><code>Explore</code></td><td>快速只读分析（Haiku）。</td></tr>
-        <tr><td class="cat">Agent 能力</td><td><code>Plan</code></td><td>用于计划模式研究。</td></tr>
-        <tr><td class="cat">Agent 能力</td><td><code>General</code></td><td>全工具复杂任务执行。</td></tr>
-        <tr><td class="cat">Agent 能力</td><td><code>Bash</code></td><td>独立上下文终端代理。</td></tr>
-
-        <tr><td class="cat">Git Worktree</td><td><code>--worktree name</code></td><td>为功能分支创建隔离工作树。</td></tr>
-        <tr><td class="cat">Git Worktree</td><td><code>isolation: worktree</code></td><td>让 Agent 在独立 worktree 中运行。</td></tr>
-        <tr><td class="cat">Git Worktree</td><td><code>sparsePaths</code></td><td>只检出必要目录，提升大仓效率。</td></tr>
-      </tbody>
-    </table>
-
+    <div class="panel">
+      <table id="cheatTable">
+        <thead>
+          <tr>
+            <th style="width:150px">分类</th>
+            <th style="width:250px">命令 / 按键</th>
+            <th>中文说明</th>
+            <th style="width:220px">对应关系</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
   </div>
 
   <script>
-    const table = document.getElementById('cheatTable');
-    const rows = Array.from(table.querySelectorAll('tbody tr'));
+    const data = [
+      // General Controls
+      ["General Controls","⌘C","取消输入/生成","—"],
+      ["General Controls","⌘D","退出会话","—"],
+      ["General Controls","⌘L","清屏","—"],
+      ["General Controls","⌘O","切换详细输出","--verbose"],
+      ["General Controls","⌘R","反向搜索历史","—"],
+      ["General Controls","⌘G","在编辑器中打开提示词","—"],
+      ["General Controls","⌘B","后台运行任务","background: true"],
+      ["General Controls","⌘T","切换任务列表","—"],
+      ["General Controls","⌘V","粘贴图片","—"],
+      ["General Controls","⌘F (×2)","杀死后台 Agent","—"],
+      ["General Controls","Esc Esc","回退/撤销","—"],
+
+      // Mode Switching
+      ["Mode Switching","⇧Tab","循环权限模式（Normal/Auto/Plan）","--permission-mode plan"],
+      ["Mode Switching","⌥P","切换模型","/model, --model"],
+      ["Mode Switching","⌥T","切换 thinking","/effort, MAX_THINKING_TOKENS"],
+
+      // Input & Prefixes
+      ["Input","\\Enter","快速换行","—"],
+      ["Input","⌘J","控制序列换行","—"],
+      ["Prefixes","/","Slash 命令前缀","—"],
+      ["Prefixes","!","直接 Bash","—"],
+      ["Prefixes","@","文件引用 + 自动补全","@path/to/file"],
+
+      // Session Picker
+      ["Session Picker","↑↓","导航","—"],
+      ["Session Picker","←→","展开/折叠","—"],
+      ["Session Picker","P","预览","—"],
+      ["Session Picker","R","重命名","/rename"],
+      ["Session Picker","/","搜索","—"],
+      ["Session Picker","A","全部项目","—"],
+      ["Session Picker","B","当前分支","/branch"],
+
+      // MCP Servers
+      ["Add Servers","--transport stdio","本地进程 MCP 传输","/mcp"],
+      ["Add Servers","--transport sse","远程 SSE MCP 传输","/mcp"],
+      ["Scopes","Local ~/.claude.json","项目级本地","~/.claude.json"],
+      ["Scopes","Project .mcp.json","项目共享（可入库）",".mcp.json"],
+      ["Scopes","User ~/.claude.json","全局用户","~/.claude.json"],
+      ["Manage","/mcp","MCP 交互管理 UI","claude mcp list / serve"],
+      ["Manage","claude mcp list","列出 MCP 服务","/mcp"],
+      ["Manage","claude mcp serve","将 CC 作为 MCP Server","/mcp"],
+      ["Manage","Elicitation Servers","任务中途向用户请求输入","NEW"],
+
+      // Session
+      ["Session","/clear","清空对话","—"],
+      ["Session","/compact [focus]","压缩上下文（可聚焦）","Context Management"],
+      ["Session","/resume","恢复/切换会话","claude -r"],
+      ["Session","/rename [name]","会话命名","Session Picker:R"],
+      ["Session","/branch [name]","分支会话（/fork）","Git branch-like"],
+      ["Session","/cost","Token 成本统计","--max-budget-usd"],
+      ["Session","/context","上下文可视化","Context Management"],
+      ["Session","/diff","交互式 diff","—"],
+      ["Session","/copy","复制上一条回复","—"],
+      ["Session","/export","导出会话","--output-format"],
+
+      // Config
+      ["Config","/config","打开设置","settings.json"],
+      ["Config","/model [model]","切模型（←→ effort）","--model"],
+      ["Config","/fast [on|off]","快速模式","—"],
+      ["Config","/vim","Vim 键位","—"],
+      ["Config","/theme","切主题","—"],
+      ["Config","/permissions","看/改权限模式","permissionMode"],
+      ["Config","/effort [low|med|high]","推理强度","CLAUDE_CODE_EFFORT_LEVEL"],
+      ["Config","/color [color]","提示栏颜色","—"],
+
+      // Tools
+      ["Tools","/init","创建 CLAUDE.md","CLAUDE.md"],
+      ["Tools","/memory","编辑记忆文件","Auto Memory"],
+      ["Tools","/mcp","管理 MCP","claude mcp list/serve"],
+      ["Tools","/hooks","管理 hooks","—"],
+      ["Tools","/skills","技能列表","Built-in Skills"],
+      ["Tools","/agents","Agent 管理","Built-in Agents"],
+      ["Tools","/chrome","Chrome 集成","--chrome"],
+      ["Tools","/reload-plugins","热重载插件","CLAUDE_CODE_PLUGIN_SEED_DIR"],
+
+      // Special
+      ["Special","/btw <question>","旁路提问（不带上下文）","claude -p"],
+      ["Special","/plan [desc]","计划模式 + 自动开始","--permission-mode plan"],
+      ["Special","/loop [interval]","周期任务","claude /loop"],
+      ["Special","/voice","按住说话语音模式","Voice Mode"],
+      ["Special","/doctor","安装诊断","—"],
+      ["Special","/rc","启用 remote control","--remote-control"],
+      ["Special","/stats","使用习惯统计","—"],
+      ["Special","/insights","会话分析报告","—"],
+      ["Special","/desktop","继续到桌面端","—"],
+      ["Special","/remote-control","终端桥接至 claude.ai/code","--remote"],
+      ["Special","/stickers","贴纸彩蛋","—"],
+
+      // CLAUDE.md locations
+      ["CLAUDE.md","./CLAUDE.md","项目级（团队共享）","/init"],
+      ["CLAUDE.md","~/.claude/CLAUDE.md","个人级（所有项目）","user memory"],
+      ["CLAUDE.md","/etc/claude-code/","组织托管级","managed"],
+      ["CLAUDE.md",".claude/rules/*.md","项目规则","frontmatter paths"],
+      ["CLAUDE.md","~/.claude/rules/*.md","用户规则","frontmatter paths"],
+      ["CLAUDE.md","@path/to/file","在 CLAUDE.md 中引入文件","Prefixes:@"],
+
+      // Auto memory & context
+      ["Auto Memory","~/.claude/projects/<proj>/memory/","自动加载 MEMORY.md 与主题文件","/memory"],
+      ["Context","/compact [focus]","上下文压缩","自动 95% 时触发"],
+      ["Context","1M context (Opus 4.6)","Max/Team/Ent 上下文上限说明","—"],
+      ["Context","CLAUDE.md survives compaction","压缩后规则仍保留","—"],
+      ["Context","claude -c","续上次会话","/resume"],
+      ["Context","claude -r \"name\"","按名称恢复","/resume"],
+      ["Context","cat file | claude -p","管道输入","--output-format"],
+
+      // Plan/voice/worktree
+      ["Plan Mode","⇧Tab: Normal→Auto→Plan","三态切换","--permission-mode plan"],
+      ["Plan Mode","--permission-mode plan","启动即计划模式","/plan"],
+      ["Plan Mode","" + String.fromCharCode(8997) + "T","thinking 开关","/effort"],
+      ["Plan Mode","ultrathink","最高努力级别提示词","/effort high"],
+      ["Git Worktrees","--worktree name","隔离分支","-w"],
+      ["Git Worktrees","isolation: worktree","Agent 独立工作树","Agent Frontmatter"],
+      ["Git Worktrees","sparsePaths","仅检出必要目录","worktree.sparsePaths"],
+      ["Git Worktrees","/batch","自动创建 worktrees","Built-in Skills"],
+      ["Voice Mode","/voice","启用语音按住说话","Special:/voice"],
+      ["Voice Mode","Space(hold)","按住录音，松开发送","—"],
+      ["Voice Mode","20 languages","20 种语言","—"],
+
+      // Config files / env
+      ["Config Files","~/.claude/settings.json","用户设置","/config"],
+      ["Config Files",".claude/settings.json","项目共享设置","/config"],
+      ["Config Files",".claude/settings.local.json","本地私有设置","/config"],
+      ["Config Files","~/.claude.json","OAuth/MCP/状态","Scopes"],
+      ["Config Files",".mcp.json","项目 MCP 服务配置","/mcp"],
+      ["Key Settings","ANTHROPIC_API_KEY","API Key","—"],
+      ["Key Settings","ANTHROPIC_MODEL","默认模型","--model"],
+      ["Key Settings","CLAUDE_CODE_EFFORT_LEVEL","默认 effort: low/med/high","/effort"],
+      ["Key Settings","MAX_THINKING_TOKENS","0 表示关闭 thinking","⌥T"],
+      ["Key Settings","ANTHROPIC_CUSTOM_MODEL_OPTION","自定义 /model 条目","/model"],
+      ["Key Settings","CLAUDE_CODE_PLUGIN_SEED_DIR","多个插件目录","/reload-plugins"],
+      ["Key Settings","worktree.sparsePaths","稀疏检出目录","Git Worktrees"],
+
+      // Built-in skills/agents
+      ["Built-in Skills","/simplify","代码评审（3 并行 agent）","parallel agents"],
+      ["Built-in Skills","/batch","大规模并行改动（5-30 worktrees）","Git Worktrees"],
+      ["Built-in Skills","/debug [desc]","从 debug log 故障排查","—"],
+      ["Built-in Skills","/claude-api","加载 API/SDK 参考","claude-api skill"],
+      ["Skill Frontmatter","description","自动触发条件","skill metadata"],
+      ["Skill Frontmatter","allowed-tools","跳过权限提示","permission"],
+      ["Skill Frontmatter","model","技能覆盖模型","--model"],
+      ["Skill Frontmatter","effort","技能覆盖 effort","/effort"],
+      ["Skill Frontmatter","context: fork","在子 agent 执行","Agent context"],
+      ["Skill Frontmatter","$ARGUMENTS","用户输入占位符","templating"],
+      ["Skill Frontmatter","${CLAUDE_SKILL_DIR}","技能目录变量","runtime var"],
+      ["Skill Frontmatter","!`cmd`","动态注入上下文","shell injection"],
+      ["Built-in Agents","Explore","只读快速分析（Haiku）","--agent"],
+      ["Built-in Agents","Plan","计划模式研究 agent","--agent"],
+      ["Built-in Agents","General","全工具复杂任务","--agent"],
+      ["Built-in Agents","Bash","终端 agent（独立上下文）","! bash"],
+      ["Agent Frontmatter","permissionMode","default/acceptEdits/dontAsk/plan","permissions"],
+      ["Agent Frontmatter","isolation: worktree","工作树隔离","--worktree"],
+      ["Agent Frontmatter","memory: user|project","持久记忆范围","/memory"],
+      ["Agent Frontmatter","background: true","后台任务","⌘B"],
+      ["Agent Frontmatter","maxTurns","限制代理回合","--max-turns"],
+      ["Agent Frontmatter","SendMessage","恢复 agent（替代 resume）","NEW"],
+
+      // Core commands
+      ["Core Commands","claude","交互模式","—"],
+      ["Core Commands","claude \"q\"","带提示词启动","-p"],
+      ["Core Commands","claude -p \"q\"","无交互运行","--output-format"],
+      ["Core Commands","claude -c","继续最近会话","/resume"],
+      ["Core Commands","claude -r \"n\"","按名称恢复","/resume"],
+      ["Core Commands","claude update","更新 CLI","—"],
+
+      // CLI & Flags (including --chrome)
+      ["CLI & Flags","--model","指定模型","/model"],
+      ["CLI & Flags","-w / --worktree","Git 工作树","Git Worktrees"],
+      ["CLI & Flags","-n / --name","会话名称","/rename"],
+      ["CLI & Flags","--add-dir","附加目录","—"],
+      ["CLI & Flags","--agent","指定 agent","Built-in Agents"],
+      ["CLI & Flags","--allowedTools","预授权工具","allowed-tools"],
+      ["CLI & Flags","--output-format json/stream","结构化输出","/export"],
+      ["CLI & Flags","--json-schema","按 schema 输出","--output-format"],
+      ["CLI & Flags","--max-turns","限制轮数","maxTurns"],
+      ["CLI & Flags","--max-budget-usd","预算上限","/cost"],
+      ["CLI & Flags","--console","Anthropic Console 鉴权","—"],
+      ["CLI & Flags","--verbose","详细日志","⌘O"],
+      ["CLI & Flags","--bare","最小 headless（无 hooks/LSP）","NEW"],
+      ["CLI & Flags","--channels","权限中继/MCP 推送","NEW"],
+      ["CLI & Flags","--remote","网页远程会话","/remote-control, /rc"],
+      ["CLI & Flags","--chrome","Chrome 集成","/chrome"],
+    ];
+
+    const tbody = document.querySelector('#cheatTable tbody');
     const search = document.getElementById('search');
     const catFilter = document.getElementById('catFilter');
     const count = document.getElementById('count');
 
-    const categories = [...new Set(rows.map(r => r.children[0].innerText.trim()))];
-    categories.forEach(c => {
-      const op = document.createElement('option');
-      op.value = c;
-      op.textContent = c;
-      catFilter.appendChild(op);
-    });
-
-    function applyFilter() {
-      const q = search.value.trim().toLowerCase();
-      const cat = catFilter.value;
-      let visible = 0;
-      rows.forEach(r => {
-        const text = r.innerText.toLowerCase();
-        const rowCat = r.children[0].innerText.trim();
-        const okQ = !q || text.includes(q);
-        const okC = !cat || rowCat === cat;
-        const show = okQ && okC;
-        r.style.display = show ? '' : 'none';
-        if (show) visible++;
-      });
-      count.textContent = `显示 ${visible} / ${rows.length} 条`;
+    function esc(s) {
+      return String(s)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;');
     }
 
-    search.addEventListener('input', applyFilter);
-    catFilter.addEventListener('change', applyFilter);
-    applyFilter();
+    function codeify(text) {
+      const t = esc(text);
+      return t
+        .replace(/(\/[a-zA-Z0-9\-\[\]|<> ]+)/g, '<code>$1</code>')
+        .replace(/(--[a-zA-Z0-9\-]+)/g, '<code>$1</code>')
+        .replace(/(claude [^,，]+)/g, '<code>$1</code>');
+    }
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const c = catFilter.value;
+      let shown = 0;
+
+      tbody.innerHTML = '';
+      data.forEach(([cat, cmd, desc, eq]) => {
+        const raw = `${cat} ${cmd} ${desc} ${eq}`.toLowerCase();
+        if (q && !raw.includes(q)) return;
+        if (c && c !== cat) return;
+        shown++;
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="cat">${esc(cat)}</td>
+          <td><code>${esc(cmd)}</code></td>
+          <td>${codeify(desc)}</td>
+          <td class="eq">${eq === '—' ? '—' : codeify(eq)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      count.textContent = `显示 ${shown} / ${data.length} 条`;
+    }
+
+    [...new Set(data.map(d => d[0]))].forEach(cat => {
+      const o = document.createElement('option');
+      o.value = cat;
+      o.textContent = cat;
+      catFilter.appendChild(o);
+    });
+
+    search.addEventListener('input', render);
+    catFilter.addEventListener('change', render);
+    render();
   </script>
 </body>
 </html>
